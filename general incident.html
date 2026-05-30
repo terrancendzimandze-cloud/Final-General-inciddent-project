@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>臺中市 Taichung Incident Monitor</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  <!-- App Styles -->
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <header>
+    <div class="logo">
+      <div class="logo-dot"></div>
+      臺中市 Incident Monitor
+    </div>
+    <span class="live-badge">● LIVE</span>
+    <div class="header-stats">
+      <div class="stat">
+        <span class="stat-label">TOTAL</span>
+        <span class="stat-val accent" id="stat-total">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">COLLISION</span>
+        <span class="stat-val red" id="stat-collision">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">OTHER</span>
+        <span class="stat-val yellow" id="stat-other">0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Main Layout ── -->
+  <div class="main">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <span>Incident Log</span>
+        <span id="log-count" style="color:var(--accent);font-family:'Share Tech Mono',monospace">0</span>
+      </div>
+      <div class="filter-row">
+        <button class="filter-btn active" data-type="All">ALL</button>
+        <button class="filter-btn" data-type="Collision">🚗 COLLISION</button>
+        <button class="filter-btn" data-type="Flood">🌊 FLOOD</button>
+        <button class="filter-btn" data-type="Fire">🔥 FIRE</button>
+        <button class="filter-btn" data-type="Obstruction">⚠️ OBSTRUCT</button>
+        <button class="filter-btn" data-type="Other">📍 OTHER</button>
+      </div>
+      <div class="incident-list" id="incident-list">
+        <div class="empty-state">
+          <div class="empty-icon">📍</div>
+          Click anywhere on the map<br>to report an incident
+        </div>
+      </div>
+    </div>
+
+    <!-- Map -->
+    <div id="map"></div>
+
+  </div>
+
+  <!-- ── Report Modal ── -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <div class="modal-title">Report Incident</div>
+      <div class="modal-coords" id="modal-coords"></div>
+
+      <div class="form-group">
+        <label class="form-label">Incident Type</label>
+        <div class="type-buttons">
+          <button class="type-btn" data-type="Collision">🚗 Collision</button>
+          <button class="type-btn" data-type="Flood">🌊 Flood</button>
+          <button class="type-btn" data-type="Fire">🔥 Fire</button>
+          <button class="type-btn" data-type="Obstruction">⚠️ Obstruction</button>
+          <button class="type-btn" data-type="Other">📍 Other</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Description</label>
+        <textarea class="form-textarea" id="incident-desc" placeholder="Describe the incident..."></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="btn-cancel">Cancel</button>
+        <button class="btn btn-primary"   id="btn-submit">Submit Report</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Camera Panel ── -->
+  <div class="camera-panel" id="camera-panel">
+    <div class="camera-header">
+      <span class="camera-title">📹 Nearest Camera Feed</span>
+      <button class="camera-close" id="camera-close">×</button>
+    </div>
+    <iframe class="camera-feed" id="camera-feed" src="" frameborder="0"></iframe>
+    <div class="camera-name" id="camera-name"></div>
+  </div>
+
+  <!-- ── Hint Bar ── -->
+  <div class="hint-bar">
+    <span class="hint">Click anywhere on the map to report an incident</span>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Camera Data (must load before main.js) -->
+  <script src="cameras.js"></script>
+
+  <!-- App Logic -->
+  <script src="main.js"></script>
+
+</body>
+</html>
